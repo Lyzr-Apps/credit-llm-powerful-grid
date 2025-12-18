@@ -1,0 +1,63 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "69446c478c35493b7de6e0f6",
+  "test_message": "{\"agents\": 3, \"knowledge_bases\": 1, \"tools\": 2, \"monthly_sessions\": 500, \"queries_per_session\": 3, \"model\": \"gpt-4.1\"}",
+  "expected_purpose": "calculator",
+  "timestamp": "2025-12-18T21:05:18.675076",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "itemized_costs": [
+      {
+        "component": "Agent",
+        "unit_price": 0.05,
+        "quantity": 3,
+        "subtotal": 0.15
+      },
+      {
+        "component": "Agent Sessions (Monthly)",
+        "unit_price": 0.15,
+        "quantity": 500,
+        "subtotal": 75
+      },
+      {
+        "component": "Base Session Fee",
+        "unit_price": 0.08,
+        "quantity": 500,
+        "subtotal": 40
+      },
+      {
+        "component": "Knowledge Base Retrievals",
+        "unit_price": 0.25,
+        "quantity": 1500,
+        "subtotal": 0.375
+      },
+      {
+        "component": "Tool Integration",
+        "unit_price": 0.1,
+        "quantity": 3000,
+        "subtotal": 300
+      },
+      {
+        "component": "Model Token (input)",
+        "unit_price": 1.5e-05,
+        "quantity": 1500000,
+        "subtotal": 22.5
+      },
+      {
+        "component": "Model Token (output)",
+        "unit_price": 6e-05,
+        "quantity": 1500000,
+        "subtotal": 90
+      }
+    ],
+    "total_monthly_cost": 527.875,
+    "cost_breakdown_notes": "Estimate assumes 3 agents per session, 1 KB retrieval per query, 2 tool calls per query (3 queries x 2 tools x 500 sessions = 3000 tool calls/month), and average of 1000 tokens (500 input, 500 output) per query. Token cost calculated for 3 queries x 500 sessions x 1000 tokens = 1,500,000 tokens each for input and output using GPT-4.1 rates. No RAI or memory/context modules included.",
+    "confidence_range": "85-95%"
+  },
+  "raw_response": "{\n  \"itemized_costs\": [\n    {\n      \"component\": \"Agent\",\n      \"unit_price\": 0.05,\n      \"quantity\": 3,\n      \"subtotal\": 0.15\n    },\n    {\n      \"component\": \"Agent Sessions (Monthly)\",\n      \"unit_price\": 0.15,\n      \"quantity\": 500,\n      \"subtotal\": 75\n    },\n    {\n      \"component\": \"Base Session Fee\",\n      \"unit_price\": 0.08,\n      \"quantity\": 500,\n      \"subtotal\": 40\n    },\n    {\n      \"component\": \"Knowledge Base Retrievals\",\n      \"unit_price\": 0.25,\n      \"quantity\": 1500,\n      \"subtotal\": 0.375\n    },\n    {\n      \"component\": \"Tool Integration\",\n      \"unit_price\": 0.1,\n      \"quantity\": 3000,\n      \"subtotal\": 300\n    },\n    {\n      \"component\": \"Model Token (input)\",\n      \"unit_price\": 0.000015,\n      \"quantity\": 1500000,\n      \"subtotal\": 22.5\n    },\n    {\n      \"component\": \"Model Token (output)\",\n      \"unit_price\": 0.00006,\n      \"quantity\": 1500000,\n      \"subtotal\": 90\n    }\n  ],\n  \"total_monthly_cost\": 527.875,\n  \"cost_breakdown_notes\": \"Estimate assumes 3 agents per session, 1 KB retrieval per query, 2 tool calls per query (3 queries x 2 tools x 500 sessions = 3000 tool calls/month), and average of 1000 tokens (500 input, 500 output) per query. Token cost calculated for 3 queries x 500 sessions x 1000 tokens = 1,500,000 tokens each for input and output using GPT-4.1 rates. No RAI or memory/context modules included.\",\n  \"confidence_range\": \"85-95%\"\n}"
+}

@@ -1,0 +1,141 @@
+{
+  "agent_name": "Cost Calculator Agent v2",
+  "agent_id": "69446d4d78787390cded74f5",
+  "agent_purpose": "calculator",
+  "description": "Calculates itemized cost breakdowns and total monthly costs based on architecture specifications using the Lyzr pricing matrix",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "itemized_costs": [
+        {
+          "component": "string",
+          "unit_price": "number",
+          "quantity": "number",
+          "subtotal": "number"
+        }
+      ],
+      "total_monthly_cost": "number",
+      "cost_breakdown_notes": "string",
+      "confidence_range": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "itemized_costs": [
+        {
+          "component": "Agents",
+          "unit_price": 0.05,
+          "quantity": 1500,
+          "subtotal": 75.0
+        },
+        {
+          "component": "Base Session Fee",
+          "unit_price": 0.08,
+          "quantity": 500,
+          "subtotal": 40.0
+        },
+        {
+          "component": "Knowledge Base Retrievals",
+          "unit_price": 0.25,
+          "quantity": 1250,
+          "subtotal": 0.31
+        },
+        {
+          "component": "Tool Integrations",
+          "unit_price": 0.1,
+          "quantity": 1000,
+          "subtotal": 100.0
+        },
+        {
+          "component": "Memory/Context",
+          "unit_price": 0.05,
+          "quantity": 500,
+          "subtotal": 25.0
+        },
+        {
+          "component": "Model Tokens (GPT-4.1 Input)",
+          "unit_price": 1.5e-05,
+          "quantity": 2250000,
+          "subtotal": 33.75
+        },
+        {
+          "component": "Model Tokens (GPT-4.1 Output)",
+          "unit_price": 6e-05,
+          "quantity": 2250000,
+          "subtotal": 135.0
+        }
+      ],
+      "total_monthly_cost": 409.06,
+      "cost_breakdown_notes": "Assumptions: 3 agents, 500 sessions/month, 3 queries per session (input: 500 tokens/query, output: 500 tokens/query), total 2500 KB retrievals/month, 2 integrated tools with 1 call each per session, using GPT-4.1 model.",
+      "confidence_range": "90-95%"
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent v2",
+      "timestamp": "2024-06-18T20:15:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "itemized_costs": [
+        {
+          "component": "Agents",
+          "unit_price": 0.05,
+          "quantity": 1500,
+          "subtotal": 75.0
+        },
+        {
+          "component": "Base Session Fee",
+          "unit_price": 0.08,
+          "quantity": 500,
+          "subtotal": 40.0
+        },
+        {
+          "component": "Knowledge Base Retrievals",
+          "unit_price": 0.25,
+          "quantity": 1250,
+          "subtotal": 0.31
+        },
+        {
+          "component": "Tool Integrations",
+          "unit_price": 0.1,
+          "quantity": 1000,
+          "subtotal": 100.0
+        },
+        {
+          "component": "Memory/Context",
+          "unit_price": 0.05,
+          "quantity": 500,
+          "subtotal": 25.0
+        },
+        {
+          "component": "Model Tokens (GPT-4.1 Input)",
+          "unit_price": 1.5e-05,
+          "quantity": 2250000,
+          "subtotal": 33.75
+        },
+        {
+          "component": "Model Tokens (GPT-4.1 Output)",
+          "unit_price": 6e-05,
+          "quantity": 2250000,
+          "subtotal": 135.0
+        }
+      ],
+      "total_monthly_cost": 409.06,
+      "cost_breakdown_notes": "Assumptions: 3 agents, 500 sessions/month, 3 queries per session (input: 500 tokens/query, output: 500 tokens/query), total 2500 KB retrievals/month, 2 integrated tools with 1 call each per session, using GPT-4.1 model.",
+      "confidence_range": "90-95%"
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent v2",
+      "timestamp": "2024-06-18T20:15:00Z"
+    }
+  },
+  "test_timestamp": "2025-12-18T21:09:38.619831",
+  "test_passed": true
+}

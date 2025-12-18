@@ -1,0 +1,317 @@
+{
+  "agent_name": "Credit Estimation Coordinator",
+  "agent_id": "69446c4f78787390cded74f1",
+  "agent_purpose": "manager",
+  "description": "Orchestrates architecture design and cost calculation workflow, aggregating both sub-agent outputs into a unified estimate report with architecture summary and cost breakdown",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "architecture_summary": {
+        "agents": [
+          {
+            "role": "string",
+            "count": "number",
+            "description": "string"
+          }
+        ],
+        "knowledge_bases": [
+          {
+            "type": "string",
+            "estimated_size_gb": "number"
+          }
+        ],
+        "tools": [
+          {
+            "name": "string",
+            "category": "string"
+          }
+        ],
+        "memory_modules": [
+          {
+            "type": "string",
+            "purpose": "string"
+          }
+        ],
+        "estimated_monthly_sessions": "number",
+        "estimated_queries_per_session": "number",
+        "architecture_notes": "string"
+      },
+      "cost_estimate": {
+        "itemized_costs": [
+          {
+            "component": "string",
+            "unit_price": "number",
+            "quantity": "number",
+            "subtotal": "number"
+          }
+        ],
+        "total_monthly_cost": "number",
+        "cost_breakdown_notes": "string",
+        "confidence_range": "string"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "architecture_summary": {
+        "agents": [
+          {
+            "role": "Manager Agent",
+            "count": 1,
+            "description": "Coordinates customer queries, routes between answer generation and ticket creation sub-agents."
+          },
+          {
+            "role": "Customer Query Sub-Agent",
+            "count": 1,
+            "description": "Handles customer questions, searches internal knowledge base, generates natural language answers."
+          },
+          {
+            "role": "Ticket Creation Sub-Agent",
+            "count": 1,
+            "description": "Creates and dispatches support tickets via integrated email tool when issues are unresolved or require escalation."
+          }
+        ],
+        "knowledge_bases": [
+          {
+            "type": "Internal Documentation and FAQs",
+            "estimated_size_gb": 2
+          }
+        ],
+        "tools": [
+          {
+            "name": "Email Integration",
+            "category": "Communication"
+          },
+          {
+            "name": "Document Search",
+            "category": "Knowledge Retrieval"
+          }
+        ],
+        "memory_modules": [
+          {
+            "type": "Short-term Session Context",
+            "purpose": "Maintains ongoing conversation state within each support session for better query understanding and ticket creation context."
+          },
+          {
+            "type": "Long-term Ticket Reference Memory",
+            "purpose": "Stores ticket outcomes and escalations for future reference and to prevent duplicate ticketing."
+          },
+          {
+            "type": "RAI Module",
+            "purpose": "Ensures customer data is handled appropriately and responses/advice comply with internal support guidelines."
+          }
+        ],
+        "estimated_monthly_sessions": 3000,
+        "estimated_queries_per_session": 5,
+        "architecture_notes": "The design leverages a manager agent to orchestrate customer interaction and direct queries to specialized sub-agents. The knowledge base should be structured and indexed for fast search and high coverage. Email integration via API enables automated ticket creation with details gathered from conversation context. Short-term context ensures continuity during sessions, while long-term memory supports improved handling of repeat issues. The projected volume matches a medium-size SaaS operation, supporting moderate concurrent traffic and integration with typical support workflows."
+      },
+      "cost_estimate": {
+        "itemized_costs": [
+          {
+            "component": "Agent",
+            "unit_price": 0.05,
+            "quantity": 3,
+            "subtotal": 0.15
+          },
+          {
+            "component": "Agent (all sessions)",
+            "unit_price": 0.15,
+            "quantity": 3000,
+            "subtotal": 450
+          },
+          {
+            "component": "Session Base Fee",
+            "unit_price": 0.08,
+            "quantity": 3000,
+            "subtotal": 240
+          },
+          {
+            "component": "Knowledge Base Retrieval",
+            "unit_price": 0.25,
+            "quantity": 15000,
+            "subtotal": 3.75
+          },
+          {
+            "component": "Tool Integration (Email)",
+            "unit_price": 0.1,
+            "quantity": 3000,
+            "subtotal": 300
+          },
+          {
+            "component": "Tool Integration (Document Search)",
+            "unit_price": 0.1,
+            "quantity": 15000,
+            "subtotal": 1500
+          },
+          {
+            "component": "RAI Module",
+            "unit_price": 0.2,
+            "quantity": 3000,
+            "subtotal": 600
+          },
+          {
+            "component": "Memory/Context Modules",
+            "unit_price": 0.05,
+            "quantity": 3000,
+            "subtotal": 150
+          },
+          {
+            "component": "Model Token Cost (GPT-4.1-mini, Input)",
+            "unit_price": 3,
+            "quantity": 0.045,
+            "subtotal": 0.135
+          },
+          {
+            "component": "Model Token Cost (GPT-4.1-mini, Output)",
+            "unit_price": 12,
+            "quantity": 0.015,
+            "subtotal": 0.18
+          }
+        ],
+        "total_monthly_cost": 3244.215,
+        "cost_breakdown_notes": "Assumptions: 3 agents per session, costed for all sessions (3 agents x 3,000 sessions). Each session includes 5 queries: 1 KB retrieval/query (15,000 retrievals total) and 1 Document Search tool call/query. Email integration assumed only for Ticket Creation agent (1 call/session = 3,000). Session memory, long-term memory, and RAI all used per session. Model tokens: Assuming 750 input tokens and 250 output tokens per query, 15,000 queries yields 11,250,000 input tokens (~0.045 x 1M batches) and 3,750,000 output tokens (~0.015 x 1M batches), using GPT-4.1-mini rates. Pricing may vary based on actual token volume, number of retrievals, and tool usage per query. Confidence: specification is well-detailed.",
+        "confidence_range": "90-95%"
+      }
+    },
+    "metadata": {
+      "agent_name": "Credit Estimation Coordinator",
+      "timestamp": "2024-06-17T21:26:54.479Z"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "architecture_summary": {
+        "agents": [
+          {
+            "role": "Manager Agent",
+            "count": 1,
+            "description": "Coordinates customer queries, routes between answer generation and ticket creation sub-agents."
+          },
+          {
+            "role": "Customer Query Sub-Agent",
+            "count": 1,
+            "description": "Handles customer questions, searches internal knowledge base, generates natural language answers."
+          },
+          {
+            "role": "Ticket Creation Sub-Agent",
+            "count": 1,
+            "description": "Creates and dispatches support tickets via integrated email tool when issues are unresolved or require escalation."
+          }
+        ],
+        "knowledge_bases": [
+          {
+            "type": "Internal Documentation and FAQs",
+            "estimated_size_gb": 2
+          }
+        ],
+        "tools": [
+          {
+            "name": "Email Integration",
+            "category": "Communication"
+          },
+          {
+            "name": "Document Search",
+            "category": "Knowledge Retrieval"
+          }
+        ],
+        "memory_modules": [
+          {
+            "type": "Short-term Session Context",
+            "purpose": "Maintains ongoing conversation state within each support session for better query understanding and ticket creation context."
+          },
+          {
+            "type": "Long-term Ticket Reference Memory",
+            "purpose": "Stores ticket outcomes and escalations for future reference and to prevent duplicate ticketing."
+          },
+          {
+            "type": "RAI Module",
+            "purpose": "Ensures customer data is handled appropriately and responses/advice comply with internal support guidelines."
+          }
+        ],
+        "estimated_monthly_sessions": 3000,
+        "estimated_queries_per_session": 5,
+        "architecture_notes": "The design leverages a manager agent to orchestrate customer interaction and direct queries to specialized sub-agents. The knowledge base should be structured and indexed for fast search and high coverage. Email integration via API enables automated ticket creation with details gathered from conversation context. Short-term context ensures continuity during sessions, while long-term memory supports improved handling of repeat issues. The projected volume matches a medium-size SaaS operation, supporting moderate concurrent traffic and integration with typical support workflows."
+      },
+      "cost_estimate": {
+        "itemized_costs": [
+          {
+            "component": "Agent",
+            "unit_price": 0.05,
+            "quantity": 3,
+            "subtotal": 0.15
+          },
+          {
+            "component": "Agent (all sessions)",
+            "unit_price": 0.15,
+            "quantity": 3000,
+            "subtotal": 450
+          },
+          {
+            "component": "Session Base Fee",
+            "unit_price": 0.08,
+            "quantity": 3000,
+            "subtotal": 240
+          },
+          {
+            "component": "Knowledge Base Retrieval",
+            "unit_price": 0.25,
+            "quantity": 15000,
+            "subtotal": 3.75
+          },
+          {
+            "component": "Tool Integration (Email)",
+            "unit_price": 0.1,
+            "quantity": 3000,
+            "subtotal": 300
+          },
+          {
+            "component": "Tool Integration (Document Search)",
+            "unit_price": 0.1,
+            "quantity": 15000,
+            "subtotal": 1500
+          },
+          {
+            "component": "RAI Module",
+            "unit_price": 0.2,
+            "quantity": 3000,
+            "subtotal": 600
+          },
+          {
+            "component": "Memory/Context Modules",
+            "unit_price": 0.05,
+            "quantity": 3000,
+            "subtotal": 150
+          },
+          {
+            "component": "Model Token Cost (GPT-4.1-mini, Input)",
+            "unit_price": 3,
+            "quantity": 0.045,
+            "subtotal": 0.135
+          },
+          {
+            "component": "Model Token Cost (GPT-4.1-mini, Output)",
+            "unit_price": 12,
+            "quantity": 0.015,
+            "subtotal": 0.18
+          }
+        ],
+        "total_monthly_cost": 3244.215,
+        "cost_breakdown_notes": "Assumptions: 3 agents per session, costed for all sessions (3 agents x 3,000 sessions). Each session includes 5 queries: 1 KB retrieval/query (15,000 retrievals total) and 1 Document Search tool call/query. Email integration assumed only for Ticket Creation agent (1 call/session = 3,000). Session memory, long-term memory, and RAI all used per session. Model tokens: Assuming 750 input tokens and 250 output tokens per query, 15,000 queries yields 11,250,000 input tokens (~0.045 x 1M batches) and 3,750,000 output tokens (~0.015 x 1M batches), using GPT-4.1-mini rates. Pricing may vary based on actual token volume, number of retrievals, and tool usage per query. Confidence: specification is well-detailed.",
+        "confidence_range": "90-95%"
+      }
+    },
+    "metadata": {
+      "agent_name": "Credit Estimation Coordinator",
+      "timestamp": "2024-06-17T21:26:54.479Z"
+    }
+  },
+  "test_timestamp": "2025-12-18T21:06:09.131247",
+  "test_passed": true
+}

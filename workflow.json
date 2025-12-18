@@ -1,0 +1,236 @@
+{
+  "workflow_name": "Lyzr Credit Calculator",
+  "workflow_description": "Manager-subagent workflow for estimating Lyzr credit costs based on problem statements",
+  "created_at": "2025-12-18T00:00:00Z",
+  "workflow_structure": {
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "Input",
+        "label": "User Problem Statement",
+        "nodeCategory": "input",
+        "position": {
+          "x": 100,
+          "y": 100
+        }
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Credit Estimation Coordinator",
+        "nodeCategory": "agent",
+        "position": {
+          "x": 300,
+          "y": 100
+        }
+      },
+      {
+        "id": "architect_agent",
+        "type": "Agent",
+        "label": "Solution Architect Agent",
+        "nodeCategory": "agent",
+        "position": {
+          "x": 500,
+          "y": 50
+        }
+      },
+      {
+        "id": "calculator_agent",
+        "type": "Agent",
+        "label": "Cost Calculator Agent",
+        "nodeCategory": "agent",
+        "position": {
+          "x": 500,
+          "y": 200
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Unified Cost Estimate Report",
+        "nodeCategory": "end",
+        "position": {
+          "x": 700,
+          "y": 125
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "user_input",
+        "target": "manager_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "architect_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "calculator_agent"
+      },
+      {
+        "source": "architect_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "calculator_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_type": "Sub-Agent",
+      "agent_name": "Solution Architect Agent v2",
+      "agent_id": "69446d44d9c1eef9bdbd318e",
+      "description": "Analyze problem statements to determine required agents, knowledge bases, tools, memory needs, and estimate session/query volumes",
+      "agent_role": "Sub-Agent",
+      "agent_goal": "Analyze problem statements to determine required agents, knowledge bases, tools, memory needs, and estimate session/query volumes",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [],
+      "response_schema_file": "/app/project/response_schemas/solution_architect_agent_v2_response.json",
+      "key_responsibilities": [
+        "Identify primary use case category",
+        "Determine required agents and their roles",
+        "Identify knowledge base requirements",
+        "List required tools and integrations",
+        "Estimate session and query volumes",
+        "Identify memory/context needs",
+        "Return structured architecture JSON with proper envelope format"
+      ],
+      "response_format": "JSON with status, result, and metadata envelope"
+    },
+    {
+      "agent_type": "Sub-Agent",
+      "agent_name": "Cost Calculator Agent v2",
+      "agent_id": "69446d4d78787390cded74f5",
+      "description": "Apply Lyzr pricing matrix to architecture specifications and compute itemized and total cost estimates with model token projections",
+      "agent_role": "Sub-Agent",
+      "agent_goal": "Apply Lyzr pricing matrix to architecture specifications and compute itemized and total cost estimates with model token projections",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [],
+      "response_schema_file": "/app/project/response_schemas/cost_calculator_agent_v2_response.json",
+      "key_responsibilities": [
+        "Apply Lyzr pricing matrix",
+        "Calculate agent costs",
+        "Calculate session costs",
+        "Calculate knowledge base retrieval costs",
+        "Calculate tool integration costs",
+        "Calculate RAI module costs",
+        "Estimate token costs",
+        "Return itemized cost breakdown with total and confidence range"
+      ],
+      "response_format": "JSON with status, result, and metadata envelope",
+      "pricing_matrix": {
+        "base_agent": "$0.05 per agent per session",
+        "knowledge_base_retrieval": "$0.25 per 1000 retrievals",
+        "tool_integration": "$0.1 per tool call",
+        "rai_module": "$0.2 per session",
+        "memory_context": "$0.05 per session",
+        "base_session_fee": "$0.08",
+        "model_token_costs": {
+          "gpt-4.1": {
+            "input": "$15 per 1M tokens",
+            "output": "$60 per 1M tokens"
+          },
+          "gpt-4.1-mini": {
+            "input": "$3 per 1M tokens",
+            "output": "$12 per 1M tokens"
+          },
+          "gpt-4.1-nano": {
+            "input": "$0.3 per 1M tokens",
+            "output": "$1.2 per 1M tokens"
+          }
+        }
+      }
+    },
+    {
+      "agent_type": "Manager",
+      "agent_name": "Credit Estimation Coordinator",
+      "agent_id": "69446c4f78787390cded74f1",
+      "description": "Coordinate architecture design and cost calculation workflow, aggregate sub-agent outputs into unified estimate report",
+      "agent_role": "Manager",
+      "agent_goal": "Coordinate architecture design and cost calculation workflow, aggregate sub-agent outputs into unified estimate report",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [
+        {
+          "id": "69446d44d9c1eef9bdbd318e",
+          "name": "Solution Architect Agent v2",
+          "usage_description": "Analyzes problem statements to design agent architectures with required components and returns JSON with proper envelope format"
+        },
+        {
+          "id": "69446d4d78787390cded74f5",
+          "name": "Cost Calculator Agent v2",
+          "usage_description": "Calculates itemized costs and total monthly estimates based on architecture specifications with JSON envelope format"
+        }
+      ],
+      "response_schema_file": "/app/project/response_schemas/credit_estimation_coordinator_response.json",
+      "key_responsibilities": [
+        "Receive problem statement from user",
+        "Coordinate with Solution Architect Agent",
+        "Coordinate with Cost Calculator Agent",
+        "Aggregate architecture and cost outputs",
+        "Format unified estimate report",
+        "Return complete JSON with architecture summary and cost breakdown"
+      ],
+      "workflow_steps": [
+        "Pass problem statement to Solution Architect Agent",
+        "Receive architecture specifications from architect",
+        "Pass architecture to Cost Calculator Agent",
+        "Receive cost estimate from calculator",
+        "Aggregate both outputs into unified report",
+        "Format final JSON response with all details"
+      ]
+    }
+  ],
+  "expected_outputs": {
+    "unified_report": {
+      "structure": {
+        "status": "success",
+        "result": {
+          "architecture_summary": {
+            "agents": "array of agent specifications",
+            "knowledge_bases": "array of KB requirements",
+            "tools": "array of required tools",
+            "memory_modules": "array of memory modules",
+            "estimated_monthly_sessions": "number",
+            "estimated_queries_per_session": "number",
+            "architecture_notes": "design rationale"
+          },
+          "cost_estimate": {
+            "itemized_costs": "array with component breakdown",
+            "total_monthly_cost": "number in dollars",
+            "cost_breakdown_notes": "assumptions and details",
+            "confidence_range": "percentage string (e.g., '85-95%')"
+          }
+        },
+        "metadata": {
+          "agent_name": "Credit Estimation Coordinator",
+          "timestamp": "ISO 8601 timestamp"
+        }
+      }
+    }
+  },
+  "system_design_notes": {
+    "coordination_model": "Manager delegates to sub-agents in sequence: user input -> manager -> architect (parallel design) -> calculator -> unified output",
+    "temperature_rationale": {
+      "architect": "0.4 - Allows creative flexibility in architecture design",
+      "calculator": "0.2 - Requires high precision for accurate cost calculations",
+      "manager": "0.3 - Balances coordination precision with flexibility"
+    },
+    "json_response_strategy": "All agents return JSON-formatted responses for easy parsing and aggregation",
+    "no_external_integrations": "All pricing is hardcoded in Cost Calculator instructions. No external APIs or databases required"
+  }
+}

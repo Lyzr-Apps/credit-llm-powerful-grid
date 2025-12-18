@@ -1,0 +1,58 @@
+{
+  "agent_name": "Solution Architect Agent",
+  "agent_id": "69446c3fd9c1eef9bdbd318a",
+  "test_message": "I need a customer support chatbot that can answer questions from our knowledge base and create support tickets via email integration",
+  "expected_purpose": "analyzer",
+  "timestamp": "2025-12-18T21:05:11.595251",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "agents": [
+      {
+        "role": "Manager Agent",
+        "count": 1,
+        "description": "Coordinates user interactions, manages context, routes tasks to sub-agents."
+      },
+      {
+        "role": "Knowledge QA Sub-Agent",
+        "count": 1,
+        "description": "Handles user queries by searching and extracting answers from the customer support knowledge base."
+      },
+      {
+        "role": "Ticketing Sub-Agent",
+        "count": 1,
+        "description": "Generates and sends support tickets via email integration when queries cannot be resolved by knowledge base."
+      }
+    ],
+    "knowledge_bases": [
+      {
+        "type": "Internal Knowledge Base (FAQs, troubleshooting, documentation)",
+        "estimated_size_gb": 0.5
+      }
+    ],
+    "tools": [
+      {
+        "name": "Email Integration",
+        "category": "Communication"
+      }
+    ],
+    "memory_modules": [
+      {
+        "type": "Short-term Context Memory",
+        "purpose": "Tracks conversation context within a single user session for coherent interactions."
+      },
+      {
+        "type": "Long-term Memory (optional/RAI)",
+        "purpose": "Helps recall past user interactions or ticket history if needed for improved personalization."
+      }
+    ],
+    "estimated_monthly_sessions": 1000,
+    "estimated_queries_per_session": 3,
+    "architecture_notes": "The architecture utilizes a manager agent to orchestrate flow: first attempting to resolve user queries through the knowledge QA sub-agent, and escalating unresolved issues to the ticketing sub-agent which leverages email integration for support ticket creation. A compact internal knowledge base (~0.5GB) should suffice for standard support documentation. Short-term memory is essential for coherent responses, while optional long-term memory modules can track user history for enhanced support if desired. The session and query volume estimates are based on a medium-sized business support use case."
+  },
+  "raw_response": "{\n  \"agents\": [\n    {\n      \"role\": \"Manager Agent\",\n      \"count\": 1,\n      \"description\": \"Coordinates user interactions, manages context, routes tasks to sub-agents.\"\n    },\n    {\n      \"role\": \"Knowledge QA Sub-Agent\",\n      \"count\": 1,\n      \"description\": \"Handles user queries by searching and extracting answers from the customer support knowledge base.\"\n    },\n    {\n      \"role\": \"Ticketing Sub-Agent\",\n      \"count\": 1,\n      \"description\": \"Generates and sends support tickets via email integration when queries cannot be resolved by knowledge base.\"\n    }\n  ],\n  \"knowledge_bases\": [\n    {\n      \"type\": \"Internal Knowledge Base (FAQs, troubleshooting, documentation)\",\n      \"estimated_size_gb\": 0.5\n    }\n  ],\n  \"tools\": [\n    {\n      \"name\": \"Email Integration\",\n      \"category\": \"Communication\"\n    }\n  ],\n  \"memory_modules\": [\n    {\n      \"type\": \"Short-term Context Memory\",\n      \"purpose\": \"Tracks conversation context within a single user session for coherent interactions.\"\n    },\n    {\n      \"type\": \"Long-term Memory (optional/RAI)\",\n      \"purpose\": \"Helps recall past user interactions or ticket history if needed for improved personalization.\"\n    }\n  ],\n  \"estimated_monthly_sessions\": 1000,\n  \"estimated_queries_per_session\": 3,\n  \"architecture_notes\": \"The architecture utilizes a manager agent to orchestrate flow: first attempting to resolve user queries through the knowledge QA sub-agent, and escalating unresolved issues to the ticketing sub-agent which leverages email integration for support ticket creation. A compact internal knowledge base (~0.5GB) should suffice for standard support documentation. Short-term memory is essential for coherent responses, while optional long-term memory modules can track user history for enhanced support if desired. The session and query volume estimates are based on a medium-sized business support use case.\"\n}"
+}

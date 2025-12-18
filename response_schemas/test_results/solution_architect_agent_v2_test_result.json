@@ -1,0 +1,57 @@
+{
+  "agent_name": "Solution Architect Agent v2",
+  "agent_id": "69446d44d9c1eef9bdbd318e",
+  "test_message": "I need a customer support chatbot that can answer questions from our knowledge base and create support tickets via email integration",
+  "expected_purpose": "analyzer",
+  "timestamp": "2025-12-18T21:09:23.181218",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "agents": [
+        {
+          "role": "manager agent",
+          "count": 1,
+          "description": "Coordinates customer queries, routes to sub-agents, monitors performance"
+        },
+        {
+          "role": "sub-agent",
+          "count": 1,
+          "description": "Handles customer inquiries by searching the knowledge base and responding"
+        },
+        {
+          "role": "sub-agent",
+          "count": 1,
+          "description": "Creates and sends support tickets via email integration when required"
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "type": "internal company knowledge base",
+          "estimated_size_gb": 2
+        }
+      ],
+      "tools": [
+        {
+          "name": "Email Integration",
+          "category": "communication"
+        }
+      ],
+      "memory_modules": [
+        {
+          "type": "short-term context",
+          "description": "To handle multi-turn conversations and keep track of ongoing sessions"
+        }
+      ],
+      "estimated_monthly_sessions": 1500,
+      "estimated_queries_per_session": 3,
+      "architecture_notes": "Customer support chatbot consists of a manager agent routing queries between two specialized sub-agents: one for retrieving answers from the company knowledge base and one for ticket creation via email. Short-term memory/context is needed for handling active support conversations. Typical volume is moderate to high for B2C contexts."
+    },
+    "metadata": {
+      "agent_name": "Solution Architect Agent v2",
+      "timestamp": "2024-06-11T13:44:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"agents\": [\n      {\n        \"role\": \"manager agent\",\n        \"count\": 1,\n        \"description\": \"Coordinates customer queries, routes to sub-agents, monitors performance\"\n      },\n      {\n        \"role\": \"sub-agent\",\n        \"count\": 1,\n        \"description\": \"Handles customer inquiries by searching the knowledge base and responding\"\n      },\n      {\n        \"role\": \"sub-agent\",\n        \"count\": 1,\n        \"description\": \"Creates and sends support tickets via email integration when required\"\n      }\n    ],\n    \"knowledge_bases\": [\n      {\n        \"type\": \"internal company knowledge base\",\n        \"estimated_size_gb\": 2\n      }\n    ],\n    \"tools\": [\n      {\n        \"name\": \"Email Integration\",\n        \"category\": \"communication\"\n      }\n    ],\n    \"memory_modules\": [\n      {\n        \"type\": \"short-term context\",\n        \"description\": \"To handle multi-turn conversations and keep track of ongoing sessions\"\n      }\n    ],\n    \"estimated_monthly_sessions\": 1500,\n    \"estimated_queries_per_session\": 3,\n    \"architecture_notes\": \"Customer support chatbot consists of a manager agent routing queries between two specialized sub-agents: one for retrieving answers from the company knowledge base and one for ticket creation via email. Short-term memory/context is needed for handling active support conversations. Typical volume is moderate to high for B2C contexts.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Solution Architect Agent v2\",\n    \"timestamp\": \"2024-06-11T13:44:00Z\"\n  }\n}"
+}

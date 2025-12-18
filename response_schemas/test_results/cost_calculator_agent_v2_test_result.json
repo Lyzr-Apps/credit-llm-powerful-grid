@@ -1,0 +1,66 @@
+{
+  "agent_name": "Cost Calculator Agent v2",
+  "agent_id": "69446d4d78787390cded74f5",
+  "test_message": "Calculate costs for: 3 agents, 500 monthly sessions, 3 queries per session, 1 knowledge base with 2500 retrievals, 2 tool integrations, using GPT-4.1 model",
+  "expected_purpose": "calculator",
+  "timestamp": "2025-12-18T21:09:38.619110",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "itemized_costs": [
+        {
+          "component": "Agents",
+          "unit_price": 0.05,
+          "quantity": 1500,
+          "subtotal": 75.0
+        },
+        {
+          "component": "Base Session Fee",
+          "unit_price": 0.08,
+          "quantity": 500,
+          "subtotal": 40.0
+        },
+        {
+          "component": "Knowledge Base Retrievals",
+          "unit_price": 0.25,
+          "quantity": 1250,
+          "subtotal": 0.31
+        },
+        {
+          "component": "Tool Integrations",
+          "unit_price": 0.1,
+          "quantity": 1000,
+          "subtotal": 100.0
+        },
+        {
+          "component": "Memory/Context",
+          "unit_price": 0.05,
+          "quantity": 500,
+          "subtotal": 25.0
+        },
+        {
+          "component": "Model Tokens (GPT-4.1 Input)",
+          "unit_price": 1.5e-05,
+          "quantity": 2250000,
+          "subtotal": 33.75
+        },
+        {
+          "component": "Model Tokens (GPT-4.1 Output)",
+          "unit_price": 6e-05,
+          "quantity": 2250000,
+          "subtotal": 135.0
+        }
+      ],
+      "total_monthly_cost": 409.06,
+      "cost_breakdown_notes": "Assumptions: 3 agents, 500 sessions/month, 3 queries per session (input: 500 tokens/query, output: 500 tokens/query), total 2500 KB retrievals/month, 2 integrated tools with 1 call each per session, using GPT-4.1 model.",
+      "confidence_range": "90-95%"
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent v2",
+      "timestamp": "2024-06-18T20:15:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"itemized_costs\": [\n      {\n        \"component\": \"Agents\",\n        \"unit_price\": 0.05,\n        \"quantity\": 1500,\n        \"subtotal\": 75.00\n      },\n      {\n        \"component\": \"Base Session Fee\",\n        \"unit_price\": 0.08,\n        \"quantity\": 500,\n        \"subtotal\": 40.00\n      },\n      {\n        \"component\": \"Knowledge Base Retrievals\",\n        \"unit_price\": 0.25,\n        \"quantity\": 1250,\n        \"subtotal\": 0.31\n      },\n      {\n        \"component\": \"Tool Integrations\",\n        \"unit_price\": 0.1,\n        \"quantity\": 1000,\n        \"subtotal\": 100.00\n      },\n      {\n        \"component\": \"Memory/Context\",\n        \"unit_price\": 0.05,\n        \"quantity\": 500,\n        \"subtotal\": 25.00\n      },\n      {\n        \"component\": \"Model Tokens (GPT-4.1 Input)\",\n        \"unit_price\": 0.000015,\n        \"quantity\": 2250000,\n        \"subtotal\": 33.75\n      },\n      {\n        \"component\": \"Model Tokens (GPT-4.1 Output)\",\n        \"unit_price\": 0.00006,\n        \"quantity\": 2250000,\n        \"subtotal\": 135.00\n      }\n    ],\n    \"total_monthly_cost\": 409.06,\n    \"cost_breakdown_notes\": \"Assumptions: 3 agents, 500 sessions/month, 3 queries per session (input: 500 tokens/query, output: 500 tokens/query), total 2500 KB retrievals/month, 2 integrated tools with 1 call each per session, using GPT-4.1 model.\",\n    \"confidence_range\": \"90-95%\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Cost Calculator Agent v2\",\n    \"timestamp\": \"2024-06-18T20:15:00Z\"\n  }\n}"
+}
